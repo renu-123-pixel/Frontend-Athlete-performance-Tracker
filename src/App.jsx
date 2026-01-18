@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from "react";
 import AthleteList from "./components/AthleteList";
 import AddAthleteForm from "./components/AddAthleteForm";
-import { getAllAthletes, addAthlete } from "./api/athleteApi";
+import {
+  getAllAthletes,
+  addAthlete,
+  deleteAthlete
+} from "./api/athleteApi";
 
 function App() {
   const [athletes, setAthletes] = useState([]);
 
-  // Fetch athletes from backend
   const fetchAthletes = async () => {
     const data = await getAllAthletes();
     setAthletes(data);
@@ -16,17 +19,29 @@ function App() {
     fetchAthletes();
   }, []);
 
-  // Add athlete
+  // ✅ Add athlete
   const handleAddAthlete = async (athlete) => {
     await addAthlete(athlete);
-    fetchAthletes(); // Refresh list
+    fetchAthletes();
+  };
+
+  // ✅ Delete athlete (coach)
+  const handleDeleteAthlete = async (id) => {
+    await deleteAthlete(id);
+    fetchAthletes();
   };
 
   return (
     <div className="container">
       <h1>Athlete Performance Tracker</h1>
+
       <AddAthleteForm onAdd={handleAddAthlete} />
-      <AthleteList athletes={athletes} />
+
+      {/* pass delete function */}
+      <AthleteList
+        athletes={athletes}
+        onDelete={handleDeleteAthlete}
+      />
     </div>
   );
 }

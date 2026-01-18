@@ -5,7 +5,7 @@ body {
 }
 
 .container {
-  max-width: 800px;
+  max-width: 900px;
   margin: auto;
   background: #fff;
   padding: 20px;
@@ -17,10 +17,22 @@ h1 {
   text-align: center;
   margin-bottom: 20px;
 }
-
 .add-athlete-form input {
   margin: 5px;
   padding: 10px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font-size:16px;
+}
+.add-athlete-form input,
+.add-athlete-form select {
+  margin: 5px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  width: 250px;
+  box-sizing: border-box;
 }
 
 .add-athlete-form button {
