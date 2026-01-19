@@ -5,7 +5,7 @@ console.log("API URL:", import.meta.env.VITE_API_URL);
 
 export const getAllAthletes = async () => {
   try {
-    const res = await fetch(`${Athlete_API_URL}/athletes`);
+    const res = await fetch(`${Athlete_API_URL}/api/athletes`);
     return await res.json();
   } catch (error) {
     console.error("Error fetching athletes:", error);
@@ -16,7 +16,7 @@ export const getAllAthletes = async () => {
 export const addAthlete = async (athlete) => {
   try {
     console.log("Sending athlete:", athlete); // DEBUG
-    const res = await fetch(`${Athlete_API_URL}/athletes`, {
+    const res = await fetch(`${Athlete_API_URL}/api/athletes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(athlete),
