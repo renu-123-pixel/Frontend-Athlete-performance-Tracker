@@ -26,7 +26,7 @@ function AthleteList({ athletes, onDelete }) {
             <td>{athlete.performanceScore}</td>
 
             <td>
-              {userRole === "coach" && (
+              {
                 <button
                   onClick={() => onDelete(athlete._id)}
                   style={{
@@ -40,7 +40,7 @@ function AthleteList({ athletes, onDelete }) {
                 >
                   Delete
                 </button>
-              )}
+              }
             </td>
           </tr>
         ))}
